@@ -148,7 +148,7 @@ See JSDoc in source for full details. Key methods:
 The package entry points (`"."` and `"./cli"`) resolve to the built `dist/` files by default. In a checkout, the `envm-dev` export condition switches them to `src/`:
 
 ```sh
-npm run build                                     # tsup → dist/index.mjs, dist/index.cjs, dist/cli.mjs
+npm run build                                     # esbuild, one file per src module → dist/ (index.mjs, index.cjs, cli.mjs, ...)
 node --conditions=envm-dev app.mjs                # run against src/
 export NODE_OPTIONS=--conditions=envm-dev         # or set it once per shell
 ```
