@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/envm
- *	@Filename: /tests/cjs-entry.test.vitest.mjs
+ *	@Filename: tests/cjs-entry.test.vitest.mjs
  *	@Date: 2026-11-01T12:08:51-08:00 (1793563731)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T16:26:28-08:00 (1793579188)
+ *	@Last modified time: 2026-11-28T22:41:50-08:00 (1795934510)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
