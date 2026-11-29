@@ -1,0 +1,434 @@
+{
+	"version": 1,
+	"commit": "7e42a654f9dc51bb8b285b9554532f831435d30f",
+	"files": {
+		"src/backup.mjs": {
+			"getDefaultBackupDir": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs"
+			],
+			"setBackupDir": [
+				"tests/backup-purge-age.test.vitest.mjs",
+				"tests/backup.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"getBackupDir": [
+				"tests/backup-purge-age.test.vitest.mjs",
+				"tests/backup.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"list": [
+				"tests/backup.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"(anonymous_4)": [
+				"tests/backup.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"restore": [
+				"tests/backup.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"createBackup": [
+				"tests/backup.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"purge": [
+				"tests/backup-purge-age.test.vitest.mjs",
+				"tests/backup.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs"
+			],
+			"(anonymous_8)": [
+				"tests/backup-purge-age.test.vitest.mjs",
+				"tests/backup.test.vitest.mjs"
+			]
+		},
+		"src/cli.mjs": {
+			"printResult": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"parseArgs": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"missing": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"main": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"(anonymous_4)": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"isMain": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"(anonymous_6)": [
+				"tests/cli.test.vitest.mjs"
+			],
+			"(anonymous_7)": [],
+			"(anonymous_8)": [
+				"tests/cli.test.vitest.mjs"
+			],
+			"(anonymous_9)": [
+				"tests/cli.test.vitest.mjs"
+			],
+			"(anonymous_10)": [
+				"tests/cli.test.vitest.mjs"
+			],
+			"(anonymous_11)": [
+				"tests/cli.test.vitest.mjs"
+			]
+		},
+		"src/index.cjs": {
+			"(anonymous_0)": [
+				"tests/cjs-entry.test.vitest.mjs"
+			],
+			"(anonymous_1)": [
+				"tests/cjs-entry.test.vitest.mjs"
+			]
+		},
+		"src/index.mjs": {
+			"get": [
+				"tests/cli.test.vitest.mjs",
+				"tests/index.test.vitest.mjs"
+			],
+			"prepend": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs"
+			],
+			"append": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"remove": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs"
+			],
+			"sort": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs"
+			],
+			"unique": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs"
+			]
+		},
+		"src/path-utils.mjs": {
+			"split": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/path-utils.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"(anonymous_1)": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/path-utils.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"join": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/path-utils.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"unique": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/path-utils.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"(anonymous_4)": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/path-utils.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"validate": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/path-utils.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"(anonymous_6)": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/path-utils.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"normalizeCase": [
+				"tests/env-manager.test.vitest.mjs",
+				"tests/path-utils.test.vitest.mjs"
+			],
+			"(anonymous_8)": [
+				"tests/env-manager.test.vitest.mjs",
+				"tests/path-utils.test.vitest.mjs"
+			]
+		},
+		"src/platform/posix.mjs": {
+			"systemFile": [
+				"tests/backup.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"parseExport": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix-unset.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs"
+			],
+			"getRaw": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix-unset.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"getExpanded": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"(anonymous_4)": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"(anonymous_5)": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs"
+			],
+			"set": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"(anonymous_7)": [
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs"
+			],
+			"(anonymous_8)": [
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs"
+			],
+			"unset": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix-unset.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"(anonymous_10)": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix-unset.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs"
+			],
+			"(anonymous_11)": [
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs"
+			],
+			"get": [
+				"tests/cli.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"prepend": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"append": [
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"remove": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"(anonymous_16)": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs"
+			],
+			"sort": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"unique": [
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs"
+			],
+			"restoreFromBackup": [
+				"tests/backup.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs"
+			]
+		},
+		"src/platform/win.mjs": {
+			"importRegData": [
+				"tests/win-rollback.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"(anonymous_1)": [
+				"tests/win-rollback.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"getRaw": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win-rollback.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"getExpanded": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"(anonymous_4)": [
+				"tests/win.test.vitest.mjs"
+			],
+			"(anonymous_5)": [
+				"tests/win.test.vitest.mjs"
+			],
+			"set": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win-rollback.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"unset": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win-rollback.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"get": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"prepend": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"append": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"remove": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"(anonymous_12)": [
+				"tests/win.test.vitest.mjs"
+			],
+			"sort": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"unique": [
+				"tests/scope.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			],
+			"restoreFromBackup": [
+				"tests/win-rollback.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			]
+		},
+		"src/scope.mjs": {
+			"assertScope": [
+				"tests/backup.test.vitest.mjs",
+				"tests/cli-args.test.vitest.mjs",
+				"tests/cli.test.vitest.mjs",
+				"tests/env-manager.test.vitest.mjs",
+				"tests/index.test.vitest.mjs",
+				"tests/posix-unset.test.vitest.mjs",
+				"tests/posix.test.vitest.mjs",
+				"tests/scope.test.vitest.mjs",
+				"tests/win-rollback.test.vitest.mjs",
+				"tests/win.test.vitest.mjs"
+			]
+		}
+	}
+}
