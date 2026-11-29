@@ -26,15 +26,17 @@ const require = createRequire(import.meta.url);
 const entry = require.resolve("../src/index.cjs");
 
 describe("src/index.cjs", () => {
-	it("returns the envManager object itself, not the module namespace", () => {
+	it("returns the envManager object itself, with .default and .envManager pointing back at it", () => {
 		const cjs = require(entry);
 		// Native require() and Vitest's module runner load separate instances, so compare the shape.
-		expect(Object.keys(cjs).sort()).toEqual(Object.keys(esm.envManager).sort());
+		expect(Object.keys(cjs).sort()).toEqual([...Object.keys(esm.envManager), "default", "envManager"].sort());
 		expect(Object.keys(cjs.path).sort()).toEqual(Object.keys(esm.envManager.path).sort());
 		expect(Object.keys(cjs.backup).sort()).toEqual(Object.keys(esm.envManager.backup).sort());
 		expect(cjs.platform).toBe(esm.envManager.platform);
 		expect(cjs.delim).toBe(esm.envManager.delim);
-		expect(cjs.envManager).toBeUndefined();
+		expect(cjs.envManager).toBe(cjs);
+		expect(cjs.default).toBe(cjs);
+		expect(cjs).toBe(require("../src/index.mjs").envManager);
 		expect(typeof cjs.set).toBe("function");
 		expect(typeof cjs.getRaw).toBe("function");
 	});

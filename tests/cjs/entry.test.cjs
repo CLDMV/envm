@@ -39,7 +39,8 @@ test("dist/index.cjs returns the envManager object that dist/index.mjs exports",
 	const cjs = require(path.join(dist, "index.cjs"));
 	assert.deepEqual(Object.keys(esm), ["envManager"]);
 	assert.equal(cjs, esm.envManager);
-	assert.equal(cjs.envManager, undefined);
+	assert.equal(cjs.envManager, cjs);
+	assert.equal(cjs.default, cjs);
 	assert.equal(typeof cjs.set, "function");
 	assert.equal(typeof cjs.getRaw, "function");
 });
