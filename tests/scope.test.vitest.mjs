@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/envm
- *	@Filename: /tests/scope.test.vitest.mjs
- *	@Date: 2026-11-28T19:43:52-08:00 (1795923832)
+ *	@Filename: tests/scope.test.vitest.mjs
+ *	@Date: 2026-11-28T19:43:36-08:00 (1795923816)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-28T19:43:52-08:00 (1795923832)
+ *	@Last modified time: 2026-11-28T22:41:50-08:00 (1795934510)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
