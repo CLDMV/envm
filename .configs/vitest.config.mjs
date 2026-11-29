@@ -44,7 +44,11 @@ export default defineConfig(({ mode }) =>
 					provider: "v8",
 					include: ["src/**"],
 					exclude: ["**/*.json", "tests/**"],
-					reporter: ["text", "html", "json-summary", "json"]
+					reporter: ["text", "html", "json-summary", "json"],
+					// The CLDMV bar (the suite reaches ~98% lines and ~95% branches). The runner executes every test file in its
+					// own vitest process (--reporter=blob) and merges the blobs afterwards; a single file never covers all of
+					// src/, so the threshold applies to the merged report and to plain `vitest --coverage` runs only.
+					thresholds: process.argv.includes("--reporter=blob") ? undefined : { lines: 90, statements: 90, functions: 90, branches: 90 }
 				}
 			}
 		})
