@@ -2,12 +2,12 @@
  *
  *	@Project: @cldmv/envm
  *	@Filename: scripts/build.mjs
- *	@Date: 2026-11-28T11:00:00-08:00 (1795892400)
+ *	@Date: 2026-11-28T10:48:22-08:00 (1795891702)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-28T11:00:00-08:00 (1795892400)
+ *	@Last modified time: 2026-11-29T09:34:28-08:00 (1795973668)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
