@@ -171,7 +171,7 @@ function isMain() {
 
 if (isMain()) {
 	// Always purge backups on process exit
-	// Through envManager, so the CLI bundle uses the library's backup state instead of its own copy.
+	// Through envManager, so the CLI uses the library's backup state instead of its own copy.
 	const doPurge = () => envManager.backup.purge().catch(() => {});
 	process.on("exit", doPurge);
 	process.on("SIGINT", () => {

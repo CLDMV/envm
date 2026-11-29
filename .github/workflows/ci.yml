@@ -281,7 +281,7 @@ jobs:
             badges_branch: ${{ github.event.inputs.badges_branch || 'badges' }}
             badge_filename: ${{ github.event.inputs.badge_filename || 'coverage.json' }}
             upload_coverage_artifact: ${{ github.event.inputs.upload_coverage_artifact != 'false' }}
-            # The coverage legs build before measuring; run the real tsup build (plus lint,
+            # The coverage legs build before measuring; run the real build (plus lint,
             # format check and declarations) rather than the default `npm run build`.
             coverage_build_command: "npm run build:ci"
 

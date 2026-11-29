@@ -14,9 +14,9 @@
  */
 
 /**
- * @fileoverview Checks the built dist/ output: the CJS entry returns the ESM bundle's envManager,
+ * @fileoverview Checks the built dist/ output: the CJS entry returns the ESM build's envManager,
  * the guard fails clearly where require(esm) is off, the envm-dev condition routes the
- * package to src/, and the bundled CLI runs. These run under Node's own test runner
+ * package to src/, and the built CLI runs. These run under Node's own test runner
  * (`node --conditions=envm-dev --test`, see `test:cjs`) after `npm run build`, because
  * Vitest loads files through its own module runner and can't show what a plain
  * `require()` does for a CommonJS consumer.
@@ -45,7 +45,7 @@ test("dist/index.cjs returns the envManager object that dist/index.mjs exports",
 	assert.equal(typeof cjs.getRaw, "function");
 });
 
-test("dist/index.cjs is the verbatim copy of src/index.cjs, not a second bundle", () => {
+test("dist/index.cjs is the verbatim copy of src/index.cjs, not a second build of the library", () => {
 	assert.equal(fs.readFileSync(path.join(dist, "index.cjs"), "utf8"), fs.readFileSync(path.join(root, "src", "index.cjs"), "utf8"));
 });
 
@@ -83,7 +83,7 @@ test("without the condition the package resolves to dist/", () => {
 	assert.deepEqual(res.stdout.trim().split("\n"), [path.join(dist, "index.cjs"), "function"]);
 });
 
-test("the bundled CLI runs and loads dist/index.mjs instead of a second copy", () => {
+test("the built CLI runs and loads dist/index.mjs instead of a second copy", () => {
 	const cli = fs.readFileSync(path.join(dist, "cli.mjs"), "utf8");
 	assert.ok(cli.startsWith("#!/usr/bin/env node\n"), "dist/cli.mjs keeps its shebang");
 	assert.match(cli, /from"\.\/index\.mjs"/);

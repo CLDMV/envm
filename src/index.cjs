@@ -17,7 +17,7 @@
  * @fileoverview CommonJS entry point: a thin, synchronous wrapper around the ESM build. The ESM entry
  * has one export, `envManager`, so `require("@cldmv/envm")` returns the `envManager` object itself, with `.envManager` and `.default` pointing back at it.
  * Node.js versions without require(esm) fail early with a message that says to use `import()` instead.
- * tsup.config.mjs copies this file verbatim to dist/index.cjs, so it never passes through esbuild.
+ * scripts/build.mjs copies this file verbatim to dist/index.cjs, so it never passes through esbuild.
  */
 "use strict";
 
