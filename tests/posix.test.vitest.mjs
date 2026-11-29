@@ -80,8 +80,8 @@ describe("posix backend", () => {
 			delete process.env.ENVM_T_SESSION;
 		});
 
-		it("returns undefined for an unknown scope", async () => {
-			expect(await posix.getRaw("X", { scope: "nope" })).toBeUndefined();
+		it("rejects an unknown scope", async () => {
+			await expect(posix.getRaw("X", { scope: "nope" })).rejects.toThrow(/Invalid scope "nope"\. Valid scopes: session, user, system/);
 		});
 
 		it("returns undefined when ~/.profile has no managed block", async () => {
@@ -136,12 +136,12 @@ describe("posix backend", () => {
 			delete process.env.ENVM_T_S;
 		});
 
-		it("accepts missing opts", async () => {
-			expect(await posix.set("ENVM_T_X", "v")).toBeUndefined();
+		it("rejects missing opts, since there is no scope", async () => {
+			await expect(posix.set("ENVM_T_X", "v")).rejects.toThrow(/Invalid scope "undefined"/);
 		});
 
-		it("returns undefined for an unknown scope", async () => {
-			expect(await posix.set("X", "v", { scope: "nope" })).toBeUndefined();
+		it("rejects an unknown scope", async () => {
+			await expect(posix.set("X", "v", { scope: "nope" })).rejects.toThrow(/Invalid scope "nope"/);
 		});
 
 		it("creates a managed block in a missing ~/.profile and backs up the old (empty) content", async () => {
@@ -217,9 +217,9 @@ describe("posix backend", () => {
 			expect(process.env.ENVM_T_U).toBeUndefined();
 		});
 
-		it("accepts missing opts and returns undefined for an unknown scope", async () => {
-			expect(await posix.unset("X")).toBeUndefined();
-			expect(await posix.unset("X", { scope: "nope" })).toBeUndefined();
+		it("rejects missing opts and an unknown scope", async () => {
+			await expect(posix.unset("X")).rejects.toThrow(/Invalid scope "undefined"/);
+			await expect(posix.unset("X", { scope: "nope" })).rejects.toThrow(/Invalid scope "nope"/);
 		});
 
 		it("removes a user variable, backing up first, and creates the block when the profile had none", async () => {

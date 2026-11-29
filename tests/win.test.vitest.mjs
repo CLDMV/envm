@@ -143,10 +143,11 @@ describe("win backend", () => {
 			expect(readFileSync(join(root, "backups", backups("user")[0]), "utf8")).toContain("REGEDIT4");
 		});
 
-		it("targets HKLM for system scope and accepts missing opts", async () => {
+		it("targets HKLM for system scope and rejects missing opts", async () => {
 			await win.set("foo", "bar", { scope: "system", backup: false });
 			expect(reg.values.get(`${SYSTEM}|FOO`)).toBe("bar");
-			expect((await win.set("foo", "bar")).notes).toEqual([SYSTEM]);
+			await expect(win.set("foo", "bar")).rejects.toThrow(/Invalid scope "undefined"/);
+			await expect(win.set("foo", "bar", { scope: "nope" })).rejects.toThrow(/Invalid scope "nope"/);
 		});
 
 		it("skips the backup when asked", async () => {
@@ -215,9 +216,10 @@ describe("win backend", () => {
 			expect(backups("user")).toHaveLength(1);
 		});
 
-		it("accepts missing opts and skips the backup when asked", async () => {
+		it("skips the backup when asked and rejects missing opts", async () => {
 			expect((await win.unset("foo", { scope: "system", backup: false })).notes).toEqual([SYSTEM]);
-			expect((await win.unset("foo")).notes).toEqual([SYSTEM]);
+			await expect(win.unset("foo")).rejects.toThrow(/Invalid scope "undefined"/);
+			await expect(win.unset("foo", { scope: "nope" })).rejects.toThrow(/Invalid scope "nope"/);
 		});
 
 		it("reports a failed reg delete", async () => {
