@@ -168,12 +168,8 @@ async function purge({ maxPerScope = 20, maxAgeDays = 30 } = {}) {
 			const match = file.match(/(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})/);
 			let tooOld = false;
 			if (match) {
-				const fileDate = new Date(
-					match[1]
-						.replace(/-/g, ":")
-						.replace("T", "T")
-						.replace(/(\d{2})$/, ".$1Z")
-				);
+				// createBackup writes an ISO timestamp with ":" and "." turned into "-": YYYY-MM-DDTHH-mm-ss (UTC).
+				const fileDate = new Date(match[1].replace(/T(\d{2})-(\d{2})-(\d{2})$/, "T$1:$2:$3Z"));
 				if (!isNaN(fileDate)) {
 					const age = (now - fileDate.getTime()) / (1000 * 60 * 60 * 24);
 					if (age > maxAgeDays) tooOld = true;
