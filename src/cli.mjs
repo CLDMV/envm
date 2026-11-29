@@ -20,6 +20,7 @@
  * @module cli
  */
 import { envManager } from "./index.mjs";
+import { assertScope } from "./scope.mjs";
 
 function printResult(res) {
 	if (typeof res === "string" || typeof res === "undefined") {
@@ -48,7 +49,7 @@ const BOOLEAN_FLAGS = new Set(["raw", "dry-run", "unique", "validate", "version"
  * Splits argv into --flags and positional words. A flag never swallows another flag as its value, so
  * `set FOO --scope user` has no value rather than the value "--scope".
  * @param {string[]} argv
- * @returns {{ flags: Record<string, string | true>, positionals: string[] }}
+ * @returns {{ flags: Record<string, string | true | null>, positionals: string[] }}
  */
 function parseArgs(argv) {
 	const flags = {};
@@ -64,6 +65,9 @@ function parseArgs(argv) {
 			flags[key] = true;
 		} else if (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {
 			flags[key] = argv[++i];
+		} else {
+			// A value flag with nothing after it: null, so a caller can tell "given without a value" from "not given".
+			flags[key] = null;
 		}
 	}
 	return { flags, positionals };
@@ -81,7 +85,7 @@ async function main(argv = process.argv.slice(2)) {
 	const name = args.name ?? positionals[nameAt];
 	const valueAt = nameAt + 1;
 	const value = args.value ?? positionals[valueAt];
-	const scope = args.scope || "session";
+	const scope = args.scope === undefined ? "session" : args.scope;
 	const raw = !!args.raw;
 	const backup = args.backup !== "false";
 	const verify = args.verify !== "false";
@@ -91,6 +95,10 @@ async function main(argv = process.argv.slice(2)) {
 	};
 
 	try {
+		if (["get", "set", "unset", "path", "backup"].includes(cmd)) {
+			if (scope === null) throw missing("scope", "--scope session|user|system");
+			assertScope(scope);
+		}
 		if (cmd === "version") {
 			// Read version from package.json
 			const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
@@ -121,7 +129,7 @@ async function main(argv = process.argv.slice(2)) {
 				printResult(await envManager.path.get({ name, scope, raw }));
 			} else if (["prepend", "append", "remove", "sort", "unique"].includes(op)) {
 				needName();
-				if (["prepend", "append", "remove"].includes(op) && args.values === undefined) {
+				if (["prepend", "append", "remove"].includes(op) && args.values == null) {
 					throw missing("values", "--values A:B");
 				}
 				const values = (args.values || "").split(envManager.delim);

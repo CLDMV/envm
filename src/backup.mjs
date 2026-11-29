@@ -21,6 +21,7 @@
 
 import { promises as fs } from "node:fs";
 import { join, isAbsolute } from "node:path";
+import { assertScope } from "./scope.mjs";
 
 let _backupDir = null;
 /**
@@ -70,6 +71,7 @@ function getBackupDir() {
  * const backups = await list({ scope: "user" });
  */
 async function list({ scope }) {
+	assertScope(scope);
 	const dir = getBackupDir();
 	try {
 		const files = await fs.readdir(dir);

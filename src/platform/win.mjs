@@ -25,6 +25,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import * as pathUtils from "../path-utils.mjs";
 import * as backup from "../backup.mjs";
+import { assertScope } from "../scope.mjs";
 const execFileAsync = promisify(execFile);
 
 const DELIM = ";";
@@ -55,6 +56,7 @@ const CASE_NORMALIZE = (k) => k.toUpperCase();
  * @returns {Promise<string|undefined>}
  */
 async function getRaw(name, { scope }) {
+	assertScope(scope);
 	name = CASE_NORMALIZE(name);
 	if (scope === "session") {
 		return process.env[name];
@@ -98,6 +100,7 @@ async function getExpanded(name, { scope }) {
  */
 async function set(name, value, opts = {}) {
 	const { scope, backup: doBackup = true, rollbackOnFail = true } = opts || {};
+	assertScope(scope);
 	name = CASE_NORMALIZE(name);
 	let previous, verification, rollback, regPath, backupPath;
 	if (scope === "session") {
@@ -147,6 +150,7 @@ async function set(name, value, opts = {}) {
  */
 async function unset(name, opts = {}) {
 	const { scope, backup: doBackup = true, rollbackOnFail = true } = opts || {};
+	assertScope(scope);
 	name = CASE_NORMALIZE(name);
 	let previous, verification, rollback, regPath, backupPath;
 	if (scope === "session") {
