@@ -85,6 +85,8 @@ const envManager = require("@cldmv/envm");
 await envManager.set("MY_VAR", "value", { scope: "user" });
 ```
 
+`const { envManager } = require("@cldmv/envm")` and `require("@cldmv/envm").default` work too; both point at the same object.
+
 The CommonJS entry loads the ESM build through Node's `require(esm)`. On a Node.js version without it, `require()` throws `ERR_REQUIRE_ESM` with the supported range; use `import()` there instead.
 
 ### CLI
