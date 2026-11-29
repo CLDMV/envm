@@ -23,6 +23,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import * as pathUtils from "../path-utils.mjs";
 import * as backup from "../backup.mjs";
+import { assertScope } from "../scope.mjs";
 
 const DELIM = ":";
 
@@ -55,6 +56,7 @@ function parseExport(line) {
  * @returns {Promise<string|undefined>}
  */
 async function getRaw(name, { scope }) {
+	assertScope(scope);
 	if (scope === "session") {
 		return process.env[name];
 	}
@@ -122,6 +124,7 @@ async function getExpanded(name, { scope }) {
  */
 async function set(name, value, opts = {}) {
 	const { scope, backup: doBackup = true, rollbackOnFail = true } = opts || {};
+	assertScope(scope);
 	let file, oldContent, newContent, verification, rollback;
 	if (scope === "session") {
 		const previous = process.env[name];
@@ -196,6 +199,7 @@ async function set(name, value, opts = {}) {
  */
 async function unset(name, opts = {}) {
 	const { scope, backup: doBackup = true, rollbackOnFail = true } = opts || {};
+	assertScope(scope);
 	let file, oldContent, newContent, verification, rollback;
 	if (scope === "session") {
 		const previous = process.env[name];
