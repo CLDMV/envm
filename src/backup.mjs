@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/envm
- *	@Filename: /src/backup.mjs
+ *	@Filename: src/backup.mjs
  *	@Date: 2025-08-11T12:29:11-07:00 (1754940551)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T12:11:18-08:00 (1793563878)
+ *	@Last modified time: 2026-11-28T22:41:49-08:00 (1795934509)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -21,6 +21,7 @@
 
 import { promises as fs } from "node:fs";
 import { join, isAbsolute } from "node:path";
+import { assertScope } from "./scope.mjs";
 
 let _backupDir = null;
 /**
@@ -70,6 +71,7 @@ function getBackupDir() {
  * const backups = await list({ scope: "user" });
  */
 async function list({ scope }) {
+	assertScope(scope);
 	const dir = getBackupDir();
 	try {
 		const files = await fs.readdir(dir);
@@ -168,12 +170,8 @@ async function purge({ maxPerScope = 20, maxAgeDays = 30 } = {}) {
 			const match = file.match(/(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})/);
 			let tooOld = false;
 			if (match) {
-				const fileDate = new Date(
-					match[1]
-						.replace(/-/g, ":")
-						.replace("T", "T")
-						.replace(/(\d{2})$/, ".$1Z")
-				);
+				// createBackup writes an ISO timestamp with ":" and "." turned into "-": YYYY-MM-DDTHH-mm-ss (UTC).
+				const fileDate = new Date(match[1].replace(/T(\d{2})-(\d{2})-(\d{2})$/, "T$1:$2:$3Z"));
 				if (!isNaN(fileDate)) {
 					const age = (now - fileDate.getTime()) / (1000 * 60 * 60 * 24);
 					if (age > maxAgeDays) tooOld = true;

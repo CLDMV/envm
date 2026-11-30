@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/envm
- *	@Filename: /src/platform/posix.mjs
+ *	@Filename: src/platform/posix.mjs
  *	@Date: 2025-08-11T12:29:11-07:00 (1754940551)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T17:55:25-08:00 (1793584525)
+ *	@Last modified time: 2026-11-28T22:41:49-08:00 (1795934509)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -23,6 +23,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import * as pathUtils from "../path-utils.mjs";
 import * as backup from "../backup.mjs";
+import { assertScope } from "../scope.mjs";
 
 const DELIM = ":";
 
@@ -55,6 +56,7 @@ function parseExport(line) {
  * @returns {Promise<string|undefined>}
  */
 async function getRaw(name, { scope }) {
+	assertScope(scope);
 	if (scope === "session") {
 		return process.env[name];
 	}
@@ -122,6 +124,7 @@ async function getExpanded(name, { scope }) {
  */
 async function set(name, value, opts = {}) {
 	const { scope, backup: doBackup = true, rollbackOnFail = true } = opts || {};
+	assertScope(scope);
 	let file, oldContent, newContent, verification, rollback;
 	if (scope === "session") {
 		const previous = process.env[name];
@@ -196,6 +199,7 @@ async function set(name, value, opts = {}) {
  */
 async function unset(name, opts = {}) {
 	const { scope, backup: doBackup = true, rollbackOnFail = true } = opts || {};
+	assertScope(scope);
 	let file, oldContent, newContent, verification, rollback;
 	if (scope === "session") {
 		const previous = process.env[name];

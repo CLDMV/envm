@@ -1,20 +1,20 @@
 /**
  *
  *	@Project: @cldmv/envm
- *	@Filename: /tests/env-manager.test.vitest.mjs
+ *	@Filename: tests/env-manager.test.vitest.mjs
  *	@Date: 2026-08-02T23:37:48-07:00 (1785739068)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T17:55:25-08:00 (1793584525)
+ *	@Last modified time: 2026-11-28T22:41:50-08:00 (1795934510)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { envManager } from "../src/index.mjs";
+import { envManager } from "@cldmv/envm";
 import * as win from "../src/platform/win.mjs";
 import * as posix from "../src/platform/posix.mjs";
 import * as backup from "../src/backup.mjs";

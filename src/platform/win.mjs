@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/envm
- *	@Filename: /src/platform/win.mjs
+ *	@Filename: src/platform/win.mjs
  *	@Date: 2025-08-11T12:29:11-07:00 (1754940551)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T14:18:43-08:00 (1793571523)
+ *	@Last modified time: 2026-11-28T22:41:50-08:00 (1795934510)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -25,6 +25,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import * as pathUtils from "../path-utils.mjs";
 import * as backup from "../backup.mjs";
+import { assertScope } from "../scope.mjs";
 const execFileAsync = promisify(execFile);
 
 const DELIM = ";";
@@ -55,6 +56,7 @@ const CASE_NORMALIZE = (k) => k.toUpperCase();
  * @returns {Promise<string|undefined>}
  */
 async function getRaw(name, { scope }) {
+	assertScope(scope);
 	name = CASE_NORMALIZE(name);
 	if (scope === "session") {
 		return process.env[name];
@@ -98,6 +100,7 @@ async function getExpanded(name, { scope }) {
  */
 async function set(name, value, opts = {}) {
 	const { scope, backup: doBackup = true, rollbackOnFail = true } = opts || {};
+	assertScope(scope);
 	name = CASE_NORMALIZE(name);
 	let previous, verification, rollback, regPath, backupPath;
 	if (scope === "session") {
@@ -147,6 +150,7 @@ async function set(name, value, opts = {}) {
  */
 async function unset(name, opts = {}) {
 	const { scope, backup: doBackup = true, rollbackOnFail = true } = opts || {};
+	assertScope(scope);
 	name = CASE_NORMALIZE(name);
 	let previous, verification, rollback, regPath, backupPath;
 	if (scope === "session") {
