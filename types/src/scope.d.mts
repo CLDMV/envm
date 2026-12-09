@@ -1,7 +1,7 @@
 /**
  *
  *	@Project: @cldmv/envm
- *	@Filename: src/scope.mjs
+ *	@Filename: types/src/scope.d.mts
  *	@Date: 2026-11-28T19:44:03-08:00 (1795923843)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
@@ -12,6 +12,7 @@
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
  */
+
 /**
  * The scopes a variable can live in.
  * @module scope
