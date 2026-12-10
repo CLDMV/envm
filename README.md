@@ -12,7 +12,7 @@
 
 ### Latest: v1.2.1 (December 2026)
 
-- **Dev tooling bump, no runtime change** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0 and `@cldmv/vitest-runner` 1.11.7, plus the `mark-implemented-dev` workflow and a `cla.yml` sync ([#101](https://github.com/CLDMV/envm/pull/101), [#103](https://github.com/CLDMV/envm/pull/103), [#104](https://github.com/CLDMV/envm/pull/104)). The published package is unchanged.
+- **Dev tooling bump, no runtime change** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0 and `@cldmv/vitest-runner` 2.0.0, plus the `mark-implemented-dev` workflow and a `cla.yml` sync ([#101](https://github.com/CLDMV/envm/pull/101), [#103](https://github.com/CLDMV/envm/pull/103), [#104](https://github.com/CLDMV/envm/pull/104), [#106](https://github.com/CLDMV/envm/pull/106)). The published package is unchanged.
 - [View full v1.2.1 Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.2.1.md)
 
 ### Recent Releases
