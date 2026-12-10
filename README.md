@@ -10,18 +10,17 @@
 
 ## ✨ What's New
 
-### Latest: v1.2.0 (November 2026)
+### Latest: v1.2.1 (December 2026)
 
-- **`require()` returns `envManager` itself** — `require("@cldmv/envm").set(…)` works, and `.envManager`, `.default` and `const { envManager } = require(…)` all point at the same object, so v1.1.0 code keeps working (#87, #89). `dist/` is now one file per module instead of a bundle, and the CLI no longer ships its own copy of the library (#97).
-- **Bug fixes** — an unknown or missing scope is refused instead of silently doing nothing, or writing system scope on Windows (#94). The CLI no longer stores a `--flag` as a value or edits the wrong variable when `--name` is left out (#94), and `backup.purge()` deletes backups older than `maxAgeDays` (#93).
-- [View full v1.2.0 Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.2.0.md)
+- **Dev tooling bump, no runtime change** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0 and `@cldmv/vitest-runner` 2.0.0, plus the `mark-implemented-dev` workflow and a `cla.yml` sync ([#101](https://github.com/CLDMV/envm/pull/101), [#103](https://github.com/CLDMV/envm/pull/103), [#104](https://github.com/CLDMV/envm/pull/104), [#106](https://github.com/CLDMV/envm/pull/106)). The published package is unchanged.
+- [View full v1.2.1 Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.2.1.md)
 
 ### Recent Releases
 
+- **v1.2.0** (November 2026) — `require()` returns `envManager` itself, `dist/` is one file per module, and fixes for unknown scopes, CLI arguments and `backup.purge()` ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.2.0.md))
 - **v1.1.0** (November 2026) — the CLDMV library layout with a `require()` entry, type declarations and the `envm-dev` condition, plus fixes for the installed `envm` command, Windows rollback and user scope on Linux and macOS (#59, #60, #61, #62, #68, #69) ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.1.0.md))
 - **v1.0.12** (October 2026) — `@cldmv/vitest-runner` 1.5.3, `vitest` and `@vitest/coverage-v8` 5.0.3; dev-only, no library or CLI code changed (#42, #43, #44) ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.0.12.md))
 - **v1.0.11** (October 2026) — `@cldmv/fix-headers` 2.2.0 and `@cldmv/configs` 1.2.4; every header already matched, so nothing was restamped (#34, #40) ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.0.11.md))
-- **v1.0.10** (October 2026) — the CI `✅ Required PR Check` mirror job runs on every path instead of being skipped on in-repo PRs (#32) ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.0.10.md))
 
 📚 **For complete version history, see [docs/changelog/](https://github.com/CLDMV/envm/tree/master/docs/changelog/) and the [GitHub Releases](https://github.com/CLDMV/envm/releases).**
 
