@@ -12,7 +12,7 @@
 
 ### Latest: v1.2.2 (December 2026)
 
-- **Test runner bump, no runtime change** — `@cldmv/vitest-runner` moves to 2.2.2, which loads `flatted` from its own dependencies and passes a `--config` through to the coverage merge ([#111](https://github.com/CLDMV/envm/pull/111), [#113](https://github.com/CLDMV/envm/pull/113)). Dev dependency only; no runtime code changed.
+- **Test runner bump, no runtime change** — `@cldmv/vitest-runner` moves to 2.2.3, which loads `flatted` from its own dependencies and passes a `--config` through to the coverage merge ([#111](https://github.com/CLDMV/envm/pull/111), [#113](https://github.com/CLDMV/envm/pull/113), [#116](https://github.com/CLDMV/envm/pull/116)). Dev dependency only; no runtime code changed.
 - [View full v1.2.2 Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.2.2.md)
 
 ### Recent Releases
