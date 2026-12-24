@@ -10,17 +10,17 @@
 
 ## ✨ What's New
 
-### Latest: v1.2.1 (December 2026)
+### Latest: v1.2.2 (December 2026)
 
-- **Dev tooling bump, no runtime change** — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0 and `@cldmv/vitest-runner` 2.1.0, plus the `mark-implemented-dev` workflow and a `cla.yml` sync ([#101](https://github.com/CLDMV/envm/pull/101), [#103](https://github.com/CLDMV/envm/pull/103), [#104](https://github.com/CLDMV/envm/pull/104), [#106](https://github.com/CLDMV/envm/pull/106)). The published package is unchanged.
-- [View full v1.2.1 Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.2.1.md)
+- **Test runner bump, no runtime change** — `@cldmv/vitest-runner` moves to 2.2.4, which loads `flatted` from its own dependencies and passes a `--config` through to the coverage merge ([#111](https://github.com/CLDMV/envm/pull/111), [#113](https://github.com/CLDMV/envm/pull/113), [#115](https://github.com/CLDMV/envm/pull/115), [#116](https://github.com/CLDMV/envm/pull/116), [#118](https://github.com/CLDMV/envm/pull/118), [#119](https://github.com/CLDMV/envm/pull/119), [#121](https://github.com/CLDMV/envm/pull/121)). `@cldmv/fix-headers` 2.9.0 and `@cldmv/configs` 1.8.1 come along too. Dev dependencies only; no runtime code changed.
+- [View full v1.2.2 Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.2.2.md)
 
 ### Recent Releases
 
+- **v1.2.1** (December 2026) — `@cldmv/fix-headers` 2.6.4, `@cldmv/configs` 1.7.0 and `@cldmv/vitest-runner` 2.1.0, plus the `mark-implemented-dev` workflow; no runtime change ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.2.1.md))
 - **v1.2.0** (November 2026) — `require()` returns `envManager` itself, `dist/` is one file per module, and fixes for unknown scopes, CLI arguments and `backup.purge()` ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.2.0.md))
 - **v1.1.0** (November 2026) — the CLDMV library layout with a `require()` entry, type declarations and the `envm-dev` condition, plus fixes for the installed `envm` command, Windows rollback and user scope on Linux and macOS (#59, #60, #61, #62, #68, #69) ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.1.0.md))
 - **v1.0.12** (October 2026) — `@cldmv/vitest-runner` 1.5.3, `vitest` and `@vitest/coverage-v8` 5.0.3; dev-only, no library or CLI code changed (#42, #43, #44) ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.0.12.md))
-- **v1.0.11** (October 2026) — `@cldmv/fix-headers` 2.2.0 and `@cldmv/configs` 1.2.4; every header already matched, so nothing was restamped (#34, #40) ([Changelog](https://github.com/CLDMV/envm/blob/master/docs/changelog/v1/v1.0.11.md))
 
 📚 **For complete version history, see [docs/changelog/](https://github.com/CLDMV/envm/tree/master/docs/changelog/) and the [GitHub Releases](https://github.com/CLDMV/envm/releases).**
 
